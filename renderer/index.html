@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A+PREP 단어 시험 생성기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Word Test Generator</h1>
+      <p class="subtitle">💡VT 홀수일자 (총 40문제) 랜덤 생성기💡</p>
+    </header>
+
+    <main>
+      <div class="section">
+        <label>파일 1</label>
+        <input type="file" id="fileInput1" accept=".xlsx,.xls" class="input-field">
+        <input type="text" id="daysInput1" placeholder="Day 번호 (예: 17, 18)" class="input-field" style="margin-top: 8px;">
+      </div>
+
+      <div class="section">
+        <label>파일 2 <span style="color:#666">(선택)</span></label>
+        <input type="file" id="fileInput2" accept=".xlsx,.xls" class="input-field">
+        <input type="text" id="daysInput2" placeholder="Day 번호 (예: 22, 23)" class="input-field" style="margin-top: 8px;">
+      </div>
+
+      <div class="section">
+        <label>문항 수 설정</label>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div style="flex:1">
+            <span style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">1차 문항 수</span>
+            <input type="number" id="phase1Count" value="20" min="1" class="input-field" style="text-align:center;">
+          </div>
+          <div style="flex:1">
+            <span style="font-size:12px; color:#aaa; display:block; margin-bottom:4px;">2차 문항 수</span>
+            <input type="number" id="phase2Count" value="20" min="1" class="input-field" style="text-align:center;">
+          </div>
+        </div>
+      </div>
+
+      <button id="runBtn" class="btn-primary">🚀 랜덤 시험지 생성</button>
+
+      <div id="loading" class="loading hidden">
+        데이터를 불러와 문제를 섞는 중입니다...
+      </div>
+
+      <div class="section" id="resultSection" style="display:none">
+        <label>생성 완료</label>
+        <div id="resultText" class="result-box">
+          총 40개의 단어가 중복 없이 추출되었습니다.
+        </div>
+        <button id="downloadBtn" class="btn-secondary">📂 엑셀 파일 다운로드 (.xlsx)</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../node_modules/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

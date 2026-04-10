@@ -1,0 +1,4 @@
+ 터미널(명령 프롬프트 or PowerShell) 열고:
+
+  cd "C:\Users\poopy\Desktop\코딩프로젝트\vt-odd"
+  node main.js "파일경로.xlsx" "17,18"
